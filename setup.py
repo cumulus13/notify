@@ -4,6 +4,7 @@
 #import re
 from __future__ import print_function
 from setuptools import setup, Command
+from setuptools.command.install import install
 from setuptools.extension import Extension
 from Cython.Build import cythonize  
 import os, sys
@@ -20,19 +21,27 @@ version = __version__.version
 
 NAME = "xnotify"
 
-extensions = [
-    Extension(
-        "xnotify.notify",
-        ["xnotify/notify.pyx"],
-        extra_compile_args=['/O2', '/EHsc', '/bigobj'],
-        extra_link_args=['/LARGEADDRESSAWARE']
-    )
-]
+# extensions = [
+#     Extension(
+#         "xnotify.notify",
+#         ["xnotify/notify.pyx"],
+#         extra_compile_args=['/O2', '/EHsc', '/bigobj'],
+#         extra_link_args=['/LARGEADDRESSAWARE']
+#     )
+# ]
 
 #sys.argv.extend(['build', '--compiler=mingw32'])
 
 #ext_modules = cythonize(extensions)
-ext_modules = [Extension('notify', sources = ['xnotify/notify.py'])]
+ext_modules = [
+    Extension('logger', sources = ['xnotify/logger.py']),
+    Extension('xntfy', sources = ['xnotify/xntfy.py']),
+    Extension('xpushbullet', sources = ['xnotify/xpushbullet.py']),
+    Extension('config', sources = ['xnotify/config.py']),
+    Extension('server', sources = ['xnotify/server.py']),
+    Extension('make_icon', sources = ['xnotify/make_icon.py']),
+    Extension('notify', sources = ['xnotify/notify.py']),
+]
 
 def get_version():
     """Get version and version_info without importing the entire module."""
@@ -91,10 +100,19 @@ shutil.copy2('__version__.py', 'xnotify')
 import __version__
 version = __version__.version
 
+class CustomInstallCommand(install):
+    def run(self):
+        # Run the standard install
+        super().run()
+        # Remove the original logger.py file if it exists
+        target_file = os.path.join(self.install_lib, 'xnotify', 'logger.py')
+        if os.path.exists(target_file):
+            os.remove(target_file)
+
 setup(
     name=NAME,
     version=version,
-    url="https://bitbucket.org/licface/xnotify",
+    url="https://github.com/cumulus13/xnotify",
     project_urls={
         "Documentation": "https://github.com/cumulus13/xnotify",
         "Code": "https://github.com/cumulus13/xnotify",
@@ -113,6 +131,7 @@ setup(
     zip_safe=False,
     ext_modules=ext_modules,
     install_requires=[
+        'cython',
         'make_colors>=3.12',
         'configset',
         'argparse',
@@ -140,4 +159,5 @@ setup(
         "Programming Language :: Python :: 3",
         'Topic :: Software Development :: Libraries :: Python Modules'
     ],
+    cmdclass={'install': CustomInstallCommand},
 )

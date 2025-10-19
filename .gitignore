@@ -22,3 +22,8 @@ __pycache__/
 build/
 egg*/
 dist/
+
+# Added entries (3 items)
+*.pyd
+*.c
+*.code-workspace

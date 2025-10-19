@@ -1,0 +1,1 @@
+include = icon.txt __version__.py __meta__.py
