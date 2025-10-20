@@ -1,165 +1,47 @@
-2024/12/27 19:20:24.587620 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:21:47.100538 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:23:24.550697 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:27:38.812157 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:31:59.860704 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:32:20.537722 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:33:31.375148 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:34:10.476641 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:34:41.269687 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/27 19:35:07.828936 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1438, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
-2024/12/28 00:01:07.468363 - [error] Traceback (most recent call last):
-  File "C:\PROJECTS\xnotify\xnotify\notify.py", line 1440, in pushbullet
-    pb = PB.Pushbullet(api)
-         ^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 38, in __init__
-    self.refresh()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 354, in refresh
-    self._load_devices()
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 71, in _load_devices
-    resp_dict = self._get_data(self.DEVICES_URL)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\SDK\anaconda3\Lib\site-packages\pushbullet\pushbullet.py", line 61, in _get_data
-    raise InvalidKeyError()
-pushbullet.errors.InvalidKeyError
-
+2025-10-20 03:36:01.285315 - [WARNING] syslogx module not available
+2025-10-20 03:36:01.286314 - [ERROR] Error sending via growl: 'IconManager' object has no attribute 'get_default_icon'
+2025-10-20 03:36:01.292384 - [WARNING] syslogx module not available
+2025-10-20 03:36:01.295480 - [ERROR] Error sending via growl: 'IconManager' object has no attribute 'get_default_icon'
+2025-10-20 03:39:06.648026 - [WARNING] syslogx module not available
+2025-10-20 03:39:07.221675 - [WARNING] syslogx module not available
+2025-10-20 03:39:09.299268 - [WARNING] syslogx module not available
+2025-10-20 03:39:09.842414 - [WARNING] Invalid icon URL: /path/to/icon.png
+2025-10-20 03:39:10.626775 - [WARNING] syslogx module not available
+2025-10-20 03:40:15.991312 - [WARNING] syslogx module not available
+2025-10-20 03:40:16.274747 - [WARNING] syslogx module not available
+2025-10-20 03:40:18.449785 - [WARNING] syslogx module not available
+2025-10-20 03:40:18.951878 - [WARNING] Invalid icon URL: /path/to/icon.png
+2025-10-20 03:40:19.708138 - [WARNING] syslogx module not available
+2025-10-20 03:40:23.079215 - [ERROR] Failed to send to {'host': '222.222.222.101', 'port': 23053}: ('-ERROR is not expected message type -OK', "original message: b'GNTP/1.0 -ERROR NONE\\r\\nError-Code: 500\\r\\nError-Description: Internal server error\\r\\nOrigin-Machine-Name: WP21\\r\\nOrigin-Software-Name: Growl for Android\\r\\nOrigin-Software-Version: 1.2\\r\\nOrigin-Platform-Name: Google Android 31 (OUKITEL_WP21_EEA_V36_20231007)\\r\\nOrigin-Platform-Version: 12\\r\\n\\r\\n'")
+2025-10-20 03:40:23.092754 - [WARNING] syslogx module not available
+2025-10-20 03:40:23.837710 - [ERROR] Ntfy server https://ntfy.sh/ returned 403
+2025-10-20 03:40:26.025510 - [ERROR] Failed to send to {'host': '222.222.222.101', 'port': 23053}: ('-ERROR is not expected message type -OK', "original message: b'GNTP/1.0 -ERROR NONE\\r\\nError-Code: 500\\r\\nError-Description: Internal server error\\r\\nOrigin-Machine-Name: WP21\\r\\nOrigin-Software-Name: Growl for Android\\r\\nOrigin-Software-Version: 1.2\\r\\nOrigin-Platform-Name: Google Android 31 (OUKITEL_WP21_EEA_V36_20231007)\\r\\nOrigin-Platform-Version: 12\\r\\n\\r\\n'")
+2025-10-20 03:40:26.045884 - [WARNING] syslogx module not available
+2025-10-20 03:41:55.907726 - [WARNING] syslogx module not available
+2025-10-20 03:41:56.204274 - [WARNING] syslogx module not available
+2025-10-20 03:41:58.319595 - [WARNING] syslogx module not available
+2025-10-20 03:41:58.630897 - [WARNING] Invalid icon URL: /path/to/icon.png
+2025-10-20 03:41:59.424860 - [WARNING] syslogx module not available
+2025-10-20 03:42:00.416942 - [WARNING] syslogx module not available
+2025-10-20 03:42:01.466012 - [ERROR] Ntfy server https://ntfy.sh/ returned 403
+2025-10-20 03:42:02.758310 - [WARNING] syslogx module not available
+2025-10-20 03:42:02.771795 - [WARNING] syslogx module not available
+2025-10-20 03:49:54.435563 - [WARNING] syslogx module not available
+2025-10-20 03:49:54.887674 - [WARNING] syslogx module not available
+2025-10-20 03:49:57.430170 - [WARNING] syslogx module not available
+2025-10-20 03:49:58.014228 - [WARNING] Invalid icon URL: /path/to/icon.png
+2025-10-20 03:49:58.787255 - [WARNING] syslogx module not available
+2025-10-20 03:49:59.572354 - [WARNING] syslogx module not available
+2025-10-20 03:50:00.559030 - [ERROR] Ntfy server https://ntfy.sh/ returned 403
+2025-10-20 03:50:01.570985 - [WARNING] syslogx module not available
+2025-10-20 03:50:01.581984 - [WARNING] syslogx module not available
+2025-10-20 03:50:35.384874 - [WARNING] syslogx module not available
+2025-10-20 03:50:35.647450 - [WARNING] syslogx module not available
+2025-10-20 03:50:38.524288 - [WARNING] syslogx module not available
+2025-10-20 03:50:38.812047 - [WARNING] Invalid icon URL: /path/to/icon.png
+2025-10-20 03:50:39.563436 - [WARNING] syslogx module not available
+2025-10-20 03:50:40.092534 - [WARNING] syslogx module not available
+2025-10-20 03:50:42.226512 - [ERROR] Ntfy server https://ntfy.sh/ returned 403
+2025-10-20 03:50:43.350442 - [WARNING] syslogx module not available
+2025-10-20 03:50:43.363456 - [WARNING] syslogx module not available
+2025-10-20 03:50:43.681599 - [WARNING] syslogx module not available

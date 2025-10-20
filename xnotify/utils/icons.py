@@ -1,4 +1,16 @@
-iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAABGdBTUEAAK/INwWK6QAAABl0RVh0
+"""
+Icon management utilities
+"""
+import os
+import sys
+import mimetypes
+from gntplib import Resource
+
+
+class IconManager:
+    """Icon management and handling"""
+    def __init__(self):
+        self.DEFAULT_ICON_BASE64 = """iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAABGdBTUEAAK/INwWK6QAAABl0RVh0
 U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAANcpSURBVHja7L0JtCRXeSZ4b2Tmy3wv377U
 /mqRSiqh0r6DECCBAcNgPLbVbRYbjI1oGhsvbcZjT59DcWYMp489454z2G7wtPFp42N7MF66G5jB
 NhZCCISEFoQQJamkUu37W+rtL/Pe+b+IeyP+e+NGvnxVpRJVlSFF5fIyIyNu/N+/L1JrLTpbZ+ts
@@ -966,4 +978,8 @@ mPTk3w/IrPeI8ZH+DPYJprx/qO0PBcBh9OXehUH0/gcffGCtrq5aH330EZjdvn79ukNuAqwFB0NX
 MXyCmN0B45OQsMlasPEbJByiY9BnPXl80tTR7E4tADzS5B4xtwdBQEwPYYDJTT591gW+/fHjxyEU
 vCeffNI7ceKE/9RTTyX57IdMfygADgXAfRAGtwssYtoSAoksIFStVsO8QxuvkSCA+R+8t7Oz429u
 biaOHyCtbZHPHjyHC0CM7z/++OM+mfPe7OwsGDx4D6+9/PLLiUx9m4DdIdM/ggLg/xdgAJ/G1v7z
-h5WQAAAAAElFTkSuQmCC
+h5WQAAAAAElFTkSuQmCC"""
+
+    def get_default_icon(self):
+        return self.DEFAULT_ICON_BASE64
+

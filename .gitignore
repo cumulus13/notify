@@ -27,3 +27,18 @@ dist/
 *.pyd
 *.c
 *.code-workspace
+
+# Added entries (1 items)
+xnotify0
+
+# Added entries (1 items)
+*.0
+
+# Added entries (1 items)
+*.1
+
+# Added entries (1 items)
+*sublime*
+
+# Added entries (1 items)
+my_config.ini

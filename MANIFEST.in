@@ -1,1 +1,10 @@
-include = icon.txt __version__.py __meta__.py
+include icon.txt
+include __version__.py
+include __meta__.py
+exclude *.log
+global-exclude *.log
+global-exclude *.ini
+global-exclude *.9
+global-exclude *.sublime*
+global-exclude MIGRATION_GUIDE.md
+exclude *.ini

@@ -1,163 +1,90 @@
-# cython: language_level=3
+"""
+Setup script for xnotify
+"""
+from setuptools import setup, find_packages
+import os
 
-#import io
-#import re
-from __future__ import print_function
-from setuptools import setup, Command
-from setuptools.command.install import install
-from setuptools.extension import Extension
-from Cython.Build import cythonize  
-import os, sys
-import shutil
+# Read README
+def read_file(filename):
+    with open(filename, 'r', encoding='utf-8') as f:
+        return f.read()
 
-os.environ['CL'] = '/Zm2000'
-#os.environ['CC'] = r'gcc.exe'
-#os.environ['CXX'] = r'g++.exe'
-
-#os.add_dll_directory(r'c:\TOOLS\msys64\usr\bin')
-
-import __version__
-version = __version__.version
-
-NAME = "xnotify"
-
-# extensions = [
-#     Extension(
-#         "xnotify.notify",
-#         ["xnotify/notify.pyx"],
-#         extra_compile_args=['/O2', '/EHsc', '/bigobj'],
-#         extra_link_args=['/LARGEADDRESSAWARE']
-#     )
-# ]
-
-#sys.argv.extend(['build', '--compiler=mingw32'])
-
-#ext_modules = cythonize(extensions)
-ext_modules = [
-    Extension('logger', sources = ['xnotify/logger.py']),
-    Extension('xntfy', sources = ['xnotify/xntfy.py']),
-    Extension('xpushbullet', sources = ['xnotify/xpushbullet.py']),
-    Extension('config', sources = ['xnotify/config.py']),
-    Extension('server', sources = ['xnotify/server.py']),
-    Extension('make_icon', sources = ['xnotify/make_icon.py']),
-    Extension('notify', sources = ['xnotify/notify.py']),
-]
-
-def get_version():
-    """Get version and version_info without importing the entire module."""
-    print("NAME:", NAME)
-    path = os.path.join(os.path.dirname(__file__), NAME, '__meta__.py')
-
-    if sys.version_info.major == 3:
-        import importlib.util
-
-        spec = importlib.util.spec_from_file_location("__meta__", path)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        vi = module.__version_info__
-        return vi._get_canonical(), vi._get_dev_status()
-    else:
-        import imp
-        vi = imp.load_source("meta", "__meta__.py")
-        return vi.__version__, vi.__status__
-
-
-
-def get_requirements(req):
-    """Load list of dependencies."""
-
-    install_requires = []
-    with open(req) as f:
+# Get version
+def get_version1():
+    with open('xnotify/__init__.py', 'r') as f:
         for line in f:
-            if not line.startswith("#"):
-                install_requires.append(line.strip())
-    return install_requires
+            if line.startswith('__version__'):
+                return line.split('=')[1].strip().strip('"').strip("'")
+    return '0.0.0'
 
+def get_version() -> str:
+    """Get version from __version__.py file"""
+    from pathlib import Path
+    try:
+        version_file = Path(__file__).parent / "__version__.py"
+        if version_file.is_file():
+            with open(version_file, "r") as f:
+                for line in f:
+                    if line.strip().startswith("version"):
+                        parts = line.split("=")
+                        if len(parts) == 2:
+                            return parts[1].strip().strip('"').strip("'")
+    except:
+        pass
+    return "2.0"
 
-def get_description():
-    """Get long description."""
-
-    desc = ''
-
-    if os.path.isfile('README.md'):
-        with open("README.md", 'r') as f:
-            desc = f.read()
-    return desc
-
-VER, DEVSTATUS = get_version()
-
-try:
-    os.remove(os.path.join('xnotify', '__version__.py'))
-except:
-    pass
-shutil.copy2('__version__.py', 'xnotify')
-
-# with io.open("README.rst", "rt", encoding="utf8") as f:
-#     readme = f.read()
-
-# with io.open("__version__.py", "rt", encoding="utf8") as f:
-    # version = re.search(r"version = \'(.*?)\'", f.read()).group(1)
-import __version__
-version = __version__.version
-
-class CustomInstallCommand(install):
-    def run(self):
-        # Run the standard install
-        super().run()
-        # Remove the original logger.py file if it exists
-        target_file = os.path.join(self.install_lib, 'xnotify', 'logger.py')
-        if os.path.exists(target_file):
-            os.remove(target_file)
+VERSION = get_version1() if not get_version1() == "0.0.0" else get_version()
 
 setup(
-    name=NAME,
-    version=version,
-    url="https://github.com/cumulus13/xnotify",
-    project_urls={
-        "Documentation": "https://github.com/cumulus13/xnotify",
-        "Code": "https://github.com/cumulus13/xnotify",
-    },
-    license="MIT License",
-    author="Hadi Cahyadi LD",
-    author_email="cumulus13@gmail.com",
-    maintainer="cumulus13 Team",
-    maintainer_email="cumulus13@gmail.com",
-    description="Send notification to growl libnotify pushbullet NotifyMyDevice",
-    # long_description=readme,
-    # long_description_content_type="text/markdown",
-    packages=[NAME],
-    keywords = "send notification to growl, NMD, Pushbullet, syslog, NTFY", 
+    name='xnotify',
+    version=VERSION,
+    description='Cross-platform notification system',
+    long_description=read_file('README.md') if os.path.exists('README.md') else '',
+    long_description_content_type='text/markdown',
+    author='Hadi Cahyadi',
+    author_email='cumulus13@gmail.com',
+    url='https://github.com/cumulus13/xnotify',
+    packages=find_packages(),
     include_package_data=True,
-    zip_safe=False,
-    ext_modules=ext_modules,
     install_requires=[
-        'cython',
-        'make_colors>=3.12',
         'configset',
-        'argparse',
-        'configparser',
-        'sendgrowl',
-        'pydebugger',
-        'pushbullet_py',
-        'playsound',
-        'requests'
+        'make-colors',
+        'gntplib',
+        'bitmath',
+        'requests',
     ],
-    entry_points = {
-         "console_scripts": [
-             "xnotify = xnotify:usage",
-         ]
+    extras_require={
+        'pushbullet': ['pushbullet.py'],
+        'syslog': ['syslogx'],
+        'all': ['pushbullet.py', 'syslogx'],
     },
-    python_requires=">=2.7",
+    entry_points={
+        'console_scripts': [
+            'xnotify=xnotify.cli:main',
+            'notify=xnotify.cli:main',
+        ],
+    },
     classifiers=[
-        'Development Status :: %s' % DEVSTATUS,
-        'Environment :: Console',
-        "Intended Audience :: Developers",
+        'Development Status :: 4 - Beta',
+        'Intended Audience :: Developers',
         'License :: OSI Approved :: MIT License',
-        "Operating System :: OS Independent",
-        "Programming Language :: Python",
-        "Programming Language :: Python :: 2",
-        "Programming Language :: Python :: 3",
-        'Topic :: Software Development :: Libraries :: Python Modules'
+        'Programming Language :: Python :: 2',
+        'Programming Language :: Python :: 2.7',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3.7',
+        'Programming Language :: Python :: 3.8',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Operating System :: OS Independent',
+        'Topic :: Software Development :: Libraries :: Python Modules',
+        'Topic :: System :: Monitoring',
+        'Topic :: Communications',
     ],
-    cmdclass={'install': CustomInstallCommand},
+    python_requires='>=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*',
+    keywords='notification growl pushbullet ntfy syslog',
+    project_urls={
+        'Bug Reports': 'https://github.com/cumulus13/xnotify/issues',
+        'Source': 'https://github.com/cumulus13/xnotify',
+    },
 )
